@@ -1,0 +1,64 @@
+services:
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:latest
+    container_name: lab-pebble
+    command: pebble -config /test/config/pebble-config.json -dnsserver challtestsrv:8053
+    ports:
+      - "14000:14000"
+      - "15000:15000"
+    environment:
+      - PEBBLE_VA_NOSLEEP=1
+      - PEBBLE_WFE_NONCEREJECT=0
+    volumes:
+      - ./pebble/pebble-config.json:/test/config/pebble-config.json:ro
+    networks:
+      ssl_lab_net:
+        ipv4_address: 10.30.50.2
+
+  challtestsrv:
+    image: ghcr.io/letsencrypt/pebble-challtestsrv:latest
+    container_name: lab-challtestsrv
+    command: pebble-challtestsrv -defaultIPv6 "" -defaultIPv4 10.30.50.10
+    ports:
+      - "8055:8055"
+    networks:
+      ssl_lab_net:
+        ipv4_address: 10.30.50.3
+
+  ubuntu-nginx:
+    image: ubuntu:24.04
+    container_name: lab-ubuntu-nginx
+    hostname: web-ubuntu-nginx
+    command: sleep infinity
+    volumes:
+      - ./episodes/ep02-ubuntu-nginx-letsencrypt/nginx-example.conf:/etc/nginx/sites-available/example.com:ro
+    networks:
+      ssl_lab_net:
+        ipv4_address: 10.30.50.10
+
+  ubuntu-apache:
+    image: ubuntu:24.04
+    container_name: lab-ubuntu-apache
+    hostname: web-ubuntu-apache
+    command: sleep infinity
+    volumes:
+      - ./episodes/ep03-ubuntu-apache-letsencrypt/apache-example.conf:/etc/apache2/sites-available/example.com.conf:ro
+    networks:
+      ssl_lab_net:
+        ipv4_address: 10.30.50.11
+
+  rocky-rhel9:
+    image: rockylinux:9
+    container_name: lab-rocky-rhel9
+    hostname: web-rhel9
+    command: sleep infinity
+    networks:
+      ssl_lab_net:
+        ipv4_address: 10.30.50.12
+
+networks:
+  ssl_lab_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.30.50.0/24

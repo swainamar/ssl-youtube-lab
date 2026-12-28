@@ -1,0 +1,10 @@
+*.mp4
+*.wav
+*.mp3
+*.p12
+*.pfx
+*.key
+*.pem
+__pycache__/
+.DS_Store
+rendered_screens/
