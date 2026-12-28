@@ -4,8 +4,8 @@
     "managementListenAddress": "0.0.0.0:15000",
     "certificate": "test/certs/localhost/cert.pem",
     "privateKey": "test/certs/localhost/key.pem",
-    "httpPort": 80,
-    "tlsPort": 443,
+    "httpPort": 8080,
+    "tlsPort": 8444,
     "ocspResponderURL": "",
     "externalAccountBindingRequired": false
   }

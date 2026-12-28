@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-docker exec lab-ubuntu-apache bash -c "
+podman exec lab-ubuntu-apache bash -c "
   apt-get update -qq &&
   DEBIAN_FRONTEND=noninteractive apt-get install -y -qq apache2 certbot python3-certbot-apache curl openssl &&
   a2enmod ssl rewrite &&

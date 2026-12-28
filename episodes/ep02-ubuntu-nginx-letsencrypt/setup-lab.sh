@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-docker exec lab-ubuntu-nginx bash -c "
+podman exec lab-ubuntu-nginx bash -c "
   apt-get update -qq &&
   DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nginx certbot python3-certbot-nginx curl openssl &&
   ln -sf /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/example.com &&

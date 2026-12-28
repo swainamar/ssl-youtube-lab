@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Episode 2 Slide 1 — Ubuntu + Nginx + Certbot Architecture</title>
+<style>
+  body { margin: 0; width: 1920px; height: 1080px; background: #0b1120; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 52px; margin: 0 0 12px; }
+  p { font-size: 26px; color: #94a3b8; margin: 0 0 44px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 44px; }
+  .step { background: #1e293b; border: 2px solid #38bdf8; border-radius: 16px; padding: 30px; }
+  .num { color: #38bdf8; font-weight: 800; font-size: 20px; margin-bottom: 10px; }
+  .title { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+  .desc { font-size: 20px; color: #cbd5e1; line-height: 1.5; }
+  .term { background: #020617; border: 1px solid #334155; border-radius: 14px; padding: 28px 34px; font-family: Consolas, monospace; font-size: 22px; color: #4ade80; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <h1>Episode 2: Let's Encrypt + Nginx on Ubuntu 24.04</h1>
+  <p>Zero-touch Certbot installation, HTTP-01 validation, and systemd auto-renewal</p>
+  <div class="flow">
+    <div class="step"><div class="num">STEP 1</div><div class="title">Install Certbot</div><div class="desc">Install <code>certbot</code> &amp; <code>python3-certbot-nginx</code> via <code>apt</code>.</div></div>
+    <div class="step"><div class="num">STEP 2</div><div class="title">HTTP-01 Challenge</div><div class="desc">Let's Encrypt validates domain control over Port 80.</div></div>
+    <div class="step"><div class="num">STEP 3</div><div class="title">Nginx Auto-Config</div><div class="desc">Certbot writes <code>fullchain.pem</code> + HTTPS redirect.</div></div>
+    <div class="step"><div class="num">STEP 4</div><div class="title">Dry-Run Renewal</div><div class="desc">Verify <code>certbot.timer</code> + <code>--dry-run</code> succeeds.</div></div>
+  </div>
+  <div class="term">
+    $ sudo apt update &amp;&amp; sudo apt install -y certbot python3-certbot-nginx<br/>
+    $ sudo certbot --nginx -d example.com -d www.example.com --agree-tos -m admin@example.com<br/>
+    $ sudo certbot renew --dry-run
+  </div>
+</body>
+</html>

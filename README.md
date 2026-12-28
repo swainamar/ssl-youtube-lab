@@ -29,7 +29,7 @@ Complete 10-episode production repository for the **SSL/TLS Certificate Renewal 
 
 ```bash
 # 1. Start the shared local ACME lab (Pebble + DNS/HTTP challenge server + Linux nodes)
-docker compose up -d
+podman compose up -d
 
 # 2. Render all 4 simulated UI / timeline HTML screens to 1920x1080 PNGs
 python3 scripts/render_mockups.py

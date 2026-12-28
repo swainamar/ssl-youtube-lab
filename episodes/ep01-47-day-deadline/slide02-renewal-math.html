@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Episode 1 Slide 2 — Renewal Math</title>
+<style>
+  body { margin: 0; width: 1920px; height: 1080px; background: #0b1120; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 52px; margin: 0 0 12px; }
+  p { font-size: 26px; color: #94a3b8; margin: 0 0 48px; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 16px; overflow: hidden; font-size: 26px; }
+  th { background: #0f172a; color: #38bdf8; text-align: left; padding: 24px 28px; border-bottom: 2px solid #334155; }
+  td { padding: 24px 28px; border-bottom: 1px solid #334155; }
+  tr.danger td { background: rgba(239,68,68,0.12); color: #fca5a5; font-weight: 700; }
+  .callout { margin-top: 36px; background: #1e293b; border-left: 6px solid #f59e0b; padding: 24px 32px; border-radius: 10px; font-size: 24px; color: #fde68a; }
+</style>
+</head>
+<body>
+  <h1>The Renewal Math: Why Manual Ops Breaks</h1>
+  <p>Renewing at 2/3 of certificate lifetime (standard safety buffer)</p>
+  <table>
+    <tr><th>Max Lifespan</th><th>Renew Trigger</th><th>Renewals / Cert / Year</th><th>DCV Reuse Limit</th><th>500 Certs / Year</th></tr>
+    <tr><td>398 Days (Legacy)</td><td>Day 265</td><td>~1.4x</td><td>398 days</td><td>~690 renewals</td></tr>
+    <tr><td>200 Days (Mar 2026)</td><td>Day 133</td><td>~2.7x</td><td>200 days</td><td>~1,370 renewals</td></tr>
+    <tr><td>100 Days (Mar 2027)</td><td>Day 67</td><td>~5.5x</td><td>100 days</td><td>~2,740 renewals</td></tr>
+    <tr class="danger"><td>47 Days (Mar 2029)</td><td>Day 31</td><td>~11.7x</td><td>10 days</td><td>~5,825 (~16/day)</td></tr>
+  </table>
+  <div class="callout">Critical Hidden Trap: Domain Control Validation (DCV) reuse drops to just 10 days in 2029 — manual email/DNS re-verification will fail at scale.</div>
+</body>
+</html>
